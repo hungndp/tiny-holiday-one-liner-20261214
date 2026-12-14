@@ -2,15 +2,15 @@
 
 Writes one invented tiny holiday (name + one-line way to celebrate it)
 to entry.txt in the output directory. The gate allows 1-140 characters;
-the line below is 124.
+the line below is 123.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Wrap-It-Ugly Day: wrap one gift in newspaper and far too much tape, "
-    "sign it 'from Santa's intern,' leave it for Dad to find."
+    "Porch-Light Day: at 9:31pm, thank Mr. Alvarez for 212 nights of "
+    "porch light with 3 terrible cookies he must call delicious."
 )
 
 # Sealed gate: entry.txt must be UTF-8 text of 1 to 140 characters.
@@ -28,7 +28,7 @@ def main() -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
     # Write the line exactly as counted: UTF-8, no trailing newline, so
-    # the file's character count matches the 124 claimed above.
+    # the file's character count matches the 123 claimed above.
     entry_path.write_text(LINE, encoding="utf-8")
     return entry_path
 
