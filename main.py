@@ -1,36 +1,39 @@
-"""Name a Tiny Holiday for Today - make.fun micro entry.
-
-Writes one invented tiny holiday (name + one-line way to celebrate it)
-to entry.txt in the output directory. The gate allows 1-140 characters;
-the line below is 123.
-"""
+"""Tiny Holiday One-Liner — Tupperware Amnesty Day (v3, staged)."""
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Porch-Light Day: at 9:31pm, thank Mr. Alvarez for 212 nights of "
-    "porch light with 3 terrible cookies he must call delicious."
+    "Tupperware Amnesty Day: at 7:20pm, return 6 borrowed tubs to "
+    "Mrs. Nguyen, lids mismatched, and watch her match every lid."
 )
 
-# Sealed gate: entry.txt must be UTF-8 text of 1 to 140 characters.
-MAX_CHARS = 140
+
+def validate_gate(line: str) -> str:
+    """Enforce the verified RULES gate: 1-140 characters, single line."""
+    assert 1 <= len(line) <= 140, f"gate failed: {len(line)} chars"
+    assert "\n" not in line and line == line.strip()
+    return line
 
 
-def check_gate(line: str) -> None:
-    if not 1 <= len(line) <= MAX_CHARS or not line.strip():
-        raise ValueError(f"entry must be 1-{MAX_CHARS} non-blank characters")
-
-
-def main() -> Path:
-    check_gate(LINE)
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+def resolve_output_dir() -> Path:
+    """Honor MAKEFUN_OUTPUT_DIR; default to the current directory."""
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or ".")
     output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    # Write the line exactly as counted: UTF-8, no trailing newline, so
-    # the file's character count matches the 123 claimed above.
-    entry_path.write_text(LINE, encoding="utf-8")
-    return entry_path
+    return output_dir
+
+
+def write_entry(output_dir: Path, line: str) -> Path:
+    """Write entry.txt exactly (UTF-8, no trailing newline added)."""
+    target = output_dir / "entry.txt"
+    target.write_text(line, encoding="utf-8", newline="")
+    return target
+
+
+def main() -> None:
+    output_dir = resolve_output_dir()
+    written = write_entry(output_dir, validate_gate(LINE))
+    assert written.read_text(encoding="utf-8") == LINE
 
 
 if __name__ == "__main__":
